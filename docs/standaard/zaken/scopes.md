@@ -1,3 +1,7 @@
+---
+weight: 10
+layout: page-with-side-nav
+---
 
 # Autorisaties
 ## Scopes voor Zaken API

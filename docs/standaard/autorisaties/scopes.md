@@ -1,3 +1,8 @@
+---
+weight: 10
+layout: page-with-side-nav
+---
+
 # Autorisaties scopes
 
 ## Autorisatiecomponent (AC)

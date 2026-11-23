@@ -39,10 +39,14 @@ Indien het besluit een beschikking is, is er een beschikkinghouder, bijvoorbeeld
 
 ## Specificatie van de Besluiten API
 
-[Referentie-implementatie Besluiten API](https://besluiten-api.vng.cloud)
+<!-- [Referentie-implementatie Besluiten API](https://besluiten-api.vng.cloud) -->
+
+* [Autorisaties en scopes](scopes.md)
+* [Notificaties](notificaties.md)
 
 ### Releases
 
+<!-- 
 <span style="padding: 0.2em 0.5em; border: solid 1px #EEEEEE; border-radius: 3px; background: #DDDFFF;">
     <strong>Nieuw in versie 1.1.0</strong>
 </span>
@@ -54,6 +58,8 @@ Klik [hier](./release_notes_1.1.0.md) voor de release notes van versie 1.1.0 van
 </span>
 
 NB: Op dit moment zijn de versienummers van de referentieimplementaties hard gekoppeld aan de versienummers van de standaard. Normaal gesproken is dit geen probleem, de referentie implementatie wordt immers doorontwikkeld naar aanleiding van doorontwikkeling van de standaard. Nu hebben we te maken met de omgekeerde situatie. In de huidige versie van de referentie implementatie Besluiten API 1.0.2 is een bug opgelost om de Postman testscripts te kunnen verbeteren. Aan de standaard is verder niets veranderd maar door de koppeling tussen de versies van de standaard en referentie implementaties is het noodzakelijk geworden de versie van de Besluiten API op te hogen met een patch. Besluiten API versie 1.0.2 is dus identiek aan Besluiten API versie 1.0.1.
+
+-->
 
 Versie   | Release datum | API specificatie
 -------- | ------------- | ----------------

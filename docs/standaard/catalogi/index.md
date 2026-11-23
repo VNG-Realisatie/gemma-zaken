@@ -16,13 +16,14 @@ De Catalogi API implementeert het [informatiemodel ImZTC versie 2.2](https://vng
 
 ## Specificatie van de Catalogi API
 
-[Referentie-implementatie Catalogi API](https://catalogi-api.vng.cloud)
+<!-- [Referentie-implementatie Catalogi API](https://catalogi-api.vng.cloud) -->
 
-### Release Notes
-Om de ontwikkeling van de Catalogi API te volgen, kun je de [release notes](./release_notes.md) van de verschillende versies raadplegen.
+<!-- ### Known Issues
+Om op de hoogte te blijven van reeds bekende problemen, kun je de [known issues](./known_issues.md) van de verschillende versies raadplegen. -->
 
-### Known Issues
-Om op de hoogte te blijven van reeds bekende problemen, kun je de [known issues](./known_issues.md) van de verschillende versies raadplegen.
+* [Release notes](./release_notes.md).
+* [Autorisaties en scopes](scopes.md).
+* [Notificaties](./notificaties.md).
 
 ### Releases
 

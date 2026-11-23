@@ -25,7 +25,7 @@ De API ondersteunt:
 
 ## Specificatie van de Notificaties API
 
-[Referentie-implementatie Notificaties API](https://notificaties-api.vng.cloud)
+<!-- [Referentie-implementatie Notificaties API](https://notificaties-api.vng.cloud) -->
 
 <!-- * API specificatie (OAS3) in
   [ReDoc][notificaties-1.0.0-redoc],
@@ -36,7 +36,7 @@ De API ondersteunt:
 [notificaties-1.0.0-redoc]: redoc-1.0.0
 [notificaties-1.0.0-swagger]: swagger-ui-1.0.0 -->
 
-Klik [hier](./nrc_release_notes_1.0.1.md) voor de release notes van Notificaties API 1.0.1.
+Klik [hier](./scopes.md) voor de autorisaties en scopes.
 
 | Versie                            | Releasedatum | API specificatie                  |
 | --------------------------------- | ------------ | --------------------------------- |
@@ -50,12 +50,15 @@ Klik [hier](./nrc_release_notes_1.0.1.md) voor de release notes van Notificaties
 
 ## Releases
 
-## Versie 1.1.0 concept
+### Versie 1.1.0
 
-- UPDATE en PATCH operatie toegevoegd aan `kanaal` endpoint.
-  - Issue [#2545](https://github.com/VNG-Realisatie/gemma-zaken/issues/2545).
-  - Commit [4673e3c](https://github.com/VNG-Realisatie/gemma-zaken/commit/4673e3c385ff10c4e9424b3228dd939884f855a4).
+* UPDATE en PATCH operatie toegevoegd aan `kanaal` endpoint.
+  * Issue [#2545](https://github.com/VNG-Realisatie/gemma-zaken/issues/2545).
+  * Commit [4673e3c](https://github.com/VNG-Realisatie/gemma-zaken/commit/4673e3c385ff10c4e9424b3228dd939884f855a4).
+  
+### Versie 1.0.1
 
+Klik [hier](./nrc_release_notes_1.0.1.md) voor de release notes van Notificaties API 1.0.1.
 
 ## Specificatie van gedrag
 

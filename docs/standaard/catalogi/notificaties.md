@@ -1,3 +1,8 @@
+---
+weight: 10
+layout: page-with-side-nav
+---
+
 ## Notificaties
 ## Berichtkenmerken voor Catalogi API
 

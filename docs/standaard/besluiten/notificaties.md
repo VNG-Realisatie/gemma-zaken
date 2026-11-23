@@ -1,4 +1,10 @@
+---
+weight: 10
+layout: page-with-side-nav
+---
+
 ## Notificaties
+
 ## Berichtkenmerken voor Besluiten API
 
 Kanalen worden typisch per component gedefinieerd. Producers versturen berichten op bepaalde kanalen,

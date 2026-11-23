@@ -1,5 +1,10 @@
+---
+weight: 10
+layout: page-with-side-nav
+---
 
 # Autorisaties
+
 ## Scopes voor Besluiten API
 
 Scopes worden typisch per component gedefinieerd via de Autorisaties API en geven aan welke rechten er zijn.
@@ -9,7 +14,6 @@ Scopes worden typisch per component gedefinieerd via de Autorisaties API en geve
 
 **Scope**
 `audittrails.lezen`
-
 
 **Laat toe om**:
 

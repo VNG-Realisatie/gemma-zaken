@@ -25,12 +25,15 @@ De API ondersteunt de volgende operaties:
 
 ## Specificatie van de Autorisaties API
 
-* [Referentie-implementatie Autorisaties API](https://autorisaties-api.vng.cloud)
+<!-- * [Referentie-implementatie Autorisaties API](https://autorisaties-api.vng.cloud) -->
+
+* [Autorisaties / scopes](./scopes.md).
+* [Notificaties](./notificaties.md).
 * API specificatie (OAS3) in
   [ReDoc][autorisaties-1.0.0-redoc],
   [Swagger][autorisaties-1.0.0-swagger],
   [YAML](https://autorisaties-api.vng.cloud/api/v1/schema/openapi.yaml) of
-  [JSON](https://autorisaties-api.vng.cloud/api/v1/schema/openapi.json)
+  [JSON](https://autorisaties-api.vng.cloud/api/v1/schema/openapi.json).
 
 [autorisaties-1.0.0-redoc]: redoc-1.0.0
 [autorisaties-1.0.0-swagger]: swagger-ui-1.0.0

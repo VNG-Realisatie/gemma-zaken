@@ -1,5 +1,10 @@
+---
+weight: 10
+layout: page-with-side-nav
+---
 
 # Autorisaties
+
 ## Scopes voor Catalogi API
 
 Scopes worden typisch per component gedefinieerd en geven aan welke rechten er zijn.

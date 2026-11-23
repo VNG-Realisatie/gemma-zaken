@@ -96,10 +96,13 @@ Het attribuut `richting` uit de relatieklasse ZaaktypeInformatieobjecttype en de
 
 ## Specificatie van de Documenten API
 
-[Referentie-implementatie Documenten API](https://documenten-api.vng.cloud/)
+<!-- [Referentie-implementatie Documenten API](https://documenten-api.vng.cloud/) -->
 
-### Releasenotes
-De [releasenotes](./release_notes.md) van de versies staan beschreven op deze [pagina](./release_notes.md) 
+### Algemeen
+
+* [Release notes](./release_notes.md).
+* [Autorisaties en scopes](./scopes.md).
+* [Notificaties](./notificaties.md).
 
 ### Releases
 

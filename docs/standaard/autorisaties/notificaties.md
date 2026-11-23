@@ -1,4 +1,7 @@
-# Autorisaties kanalen
+---
+weight: 10
+layout: page-with-side-nav
+---
 
 ## Autorisatiecomponent (AC)
 

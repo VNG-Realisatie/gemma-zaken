@@ -51,14 +51,23 @@ Een zaak, met eventuele deelzaken dan wel de verwijzing naar de hoofdzaak, alle 
 ## Specificatie van de Zaken API
 
 ### Release Notes
+
 De [release notes](./release_notes.md) van de versies staan beschreven op deze [pagina](./release_notes.md).
 
-### Known Issues
-De [known issues](./known_issues.md) van de versies staan beschreven op deze [pagina](./known_issues.md).
+<!-- ### Known Issues
+De [known issues](./known_issues.md) van de versies staan beschreven op deze [pagina](./known_issues.md). -->
+
+### Autorisaties / scopes
+
+De rechten voor autorisatie van de Zaken API worden gedefinieerd door middel van [scopes](./scopes.md).
+
+### Notificaties
+
+De notificaties van de Zaken API zijn beschreven op deze [pagina](./notificaties.md).
 
 ### Releases
 
-[Referentie-implementatie Zaken API](https://zaken-api.vng.cloud/)
+<!-- [Referentie-implementatie Zaken API](https://zaken-api.vng.cloud/) -->
 
 <!-- *In release Zaken API 1.5.0 is het expand mechanisme toegevoegd aan de standaard. Om redenen zoals omschreven in [deze pagina](../expand_patroon) is daarom Zaken API versie 1.2.1 komen te vervallen.* -->
 
