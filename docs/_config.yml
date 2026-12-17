@@ -23,6 +23,8 @@ nav:
         path: /beheer/
       - title: Doorontwikkeling
         path: /doorontwikkeling/
+      - title: Bijeenkomsten
+        path: /bijeenkomsten/
       - title: Contact
         path: /contact/
 #  - title: Specificaties v. 1.0.0 
