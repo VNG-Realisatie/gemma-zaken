@@ -173,14 +173,14 @@ def render_report(results: list[Result], source: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Voorbeeld: python3 tools/summarize_adr_output.py -o tools/adr-output-summary.md",
+        epilog="Voorbeeld: python3 tools/adr/summarize_adr_output.py -o tools/adr/adr-output-summary.md",
     )
     parser.add_argument(
         "input",
         nargs="?",
         type=Path,
         default=Path(__file__).with_name("adr-output.txt"),
-        help="ADR-uitvoerbestand (standaard: tools/adr-output.txt)",
+        help="ADR-uitvoerbestand (standaard: tools/adr/adr-output.txt)",
     )
     parser.add_argument(
         "-o", "--output", type=Path, help="Markdown-bestand (standaard: standaarduitvoer)"

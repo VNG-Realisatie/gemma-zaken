@@ -1,23 +1,30 @@
-# ADR-validatieresultaten samenvatten
+# ADR-validatie en samenvatting
 
-Maak eerst de ADR-uitvoer met `tools/validate-don-adr.sh`. Het volgende commando
-maakt daarvan een Markdown-overzicht met aantallen per API en per regel:
+Voer vanuit de repository-root beide stappen achter elkaar uit met:
 
-```sh
-python3 tools/summarize_adr_output.py -o tools/adr-output-summary.md
+```bash
+bash tools/adr/run-adr-validation.sh
 ```
 
-Dit vereist Python 3.9 of nieuwer en geen aanvullende packages. Een ander
-invoerbestand kan als argument worden opgegeven:
+Je kunt hetzelfde script vanuit een andere map aanroepen met het absolute pad.
+Het voert eerst `validate-don-adr.sh` uit en maakt daarna een Markdown-overzicht
+van `adr-output.txt`. De samenvatting wordt opgeslagen als
+`adr-output-summary.md` en verschijnt ook in de terminal. De samenvatting
+wordt ook geprobeerd als de validatie met een foutcode eindigt; het
+gecombineerde script geeft dan eveneens een foutcode terug.
 
-```sh
-python3 tools/summarize_adr_output.py pad/naar/adr-output.txt -o overzicht.md
+Voor alleen het samenvatten kun je het Python-script rechtstreeks aanroepen:
+
+```bash
+python3 tools/adr/summarize_adr_output.py tools/adr/adr-output.txt \
+  -o tools/adr/adr-output-summary.md
 ```
 
-Zonder `-o` schrijft het script naar de standaarduitvoer. Het controleert of
-de aantallen meldingen overeenkomen met de diagnostiektotalen in de invoer
-en rapporteert een fout als een API-sectie onvolledig is. Bestaande
-uitvoerbestanden worden overschreven na succesvolle verwerking van de invoer.
+Dit vereist Python 3.9 of nieuwer en geen aanvullende packages. Het script
+controleert of de aantallen meldingen overeenkomen met de diagnostiektotalen
+in de invoer en rapporteert een fout als een API-sectie onvolledig is.
+Bestaande uitvoerbestanden worden overschreven na succesvolle verwerking van
+de invoer.
 
 De resultaten zijn gegroepeerd op foutniveau en regel, met een voorbeeld en
 het aantal verschillende meldingsteksten per regel. Info-meldingen en hints

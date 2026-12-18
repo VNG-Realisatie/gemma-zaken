@@ -1,5 +1,5 @@
 DON checker ADR validation output
-Combined output file: /workspaces/gemma-zaken/tools/adr-output.txt
+Combined output file: /workspaces/gemma-zaken/tools/adr/adr-output.txt
 
 ===== docs/standaard/autorisaties/ac/1.1.x/1.1.0 =====
 Ruleset: adr@2.2.0
