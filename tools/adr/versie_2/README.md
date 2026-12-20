@@ -32,4 +32,11 @@ worden indien aanwezig apart vermeld, maar niet verder uitgesplitst. Voor elke
 unieke errorregel toont een extra tabel het aantal voorkomens per API, inclusief
 API's waarvoor dat aantal nul is. API-namen zijn links naar de betreffende
 `openapi.yaml`; deze links zijn relatief ten opzichte van het rapportbestand.
-Zonder `-o` zijn de links relatief ten opzichte van de huidige map.
+Klik op een aantal groter dan nul om alleen de volledige errors voor die API en
+errorregel te zien. Per combinatie wordt een Markdown-detailbestand gemaakt in
+een map naast het rapport, met de rapportnaam gevolgd door `-details`.
+De volledige oorspronkelijke uitvoer blijft beschikbaar in `adr-output.txt`.
+Zonder `-o` worden de detailbestanden gemaakt in
+`adr-output-details` in de huidige map en zijn de links relatief ten opzichte
+van die map. Bestaande detailbestanden met dezelfde naam worden overschreven;
+oudere bestanden die niet meer worden gebruikt blijven staan.

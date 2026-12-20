@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote
 
-from summarize_adr_output import api_link, parse_report, render_report
+from summarize_adr_output import api_link, parse_report, render_details, render_report
 
 
 FIXTURE = """\
@@ -101,8 +101,8 @@ class SummaryTests(unittest.TestCase):
         breakdown = report.split("### Unieke errorregels per API\n", 1)[1].split(
             "## Unieke warnings", 1
         )[0]
-        self.assertIn(f"| rule:error | {api_link('api/one', Path.cwd())} | 2 |", breakdown)
-        self.assertIn(f"|  | {api_link('api/two', Path.cwd())} | 1 |", breakdown)
+        self.assertIn(f"| rule:error | {api_link('api/one', Path.cwd())} | [2](adr-output-details/api-01-error-01.md) |", breakdown)
+        self.assertIn(f"|  | {api_link('api/two', Path.cwd())} | [1](adr-output-details/api-02-error-01.md) |", breakdown)
         self.assertIn(f"|  | {api_link('api/three', Path.cwd())} | 0 |", breakdown)
         self.assertNotIn("rule:warning", breakdown)
 
@@ -114,8 +114,65 @@ class SummaryTests(unittest.TestCase):
         )[0]
         one = api_link("api/one", Path.cwd())
         two = api_link("api/two", Path.cwd())
-        self.assertIn(f"| rule:error | {one} | 1 |\n|  | {two} | 1 |", breakdown)
-        self.assertIn(f"| rule:other | {one} | 1 |\n|  | {two} | 0 |", breakdown)
+        self.assertIn(
+            f"| rule:error | {one} | [1](adr-output-details/api-01-error-01.md) |\n"
+            f"|  | {two} | [1](adr-output-details/api-02-error-01.md) |", breakdown
+        )
+        self.assertIn(
+            f"| rule:other | {one} | [1](adr-output-details/api-01-error-02.md) |\n"
+            f"|  | {two} | 0 |", breakdown
+        )
+
+    def test_drilldown_links_include_original_details_for_each_api_and_rule(self):
+        fixture = FIXTURE.replace(
+            "     message: First | value\n",
+            "     message: First | value\n"
+            "     path: [\"/first\"]\n"
+            "     source: /api/openapi.yaml\n"
+            "     docs: https://example.test/rule\n",
+        ).replace("  2. rule:error", "  2. rule:other")
+        script = Path(__file__).with_name("summarize_adr_output.py").resolve()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "input.txt"
+            source.write_text(fixture, encoding="utf-8")
+            output = root / "report with spaces.md"
+            subprocess.run(
+                [sys.executable, str(script), str(source), "-o", str(output)],
+                check=True, capture_output=True, text=True,
+            )
+            report = output.read_text(encoding="utf-8")
+            details = root / "report with spaces-details"
+            first = (details / "api-01-error-01.md").read_text(encoding="utf-8")
+            second = (details / "api-01-error-02.md").read_text(encoding="utf-8")
+            page_two = (details / "api-02-error-01.md").read_text(encoding="utf-8")
+            self.assertIn("[1](report%20with%20spaces-details/api-01-error-01.md)", report)
+            self.assertIn("[1](report%20with%20spaces-details/api-01-error-02.md)", report)
+            self.assertIn("[1](report%20with%20spaces-details/api-02-error-01.md)", report)
+            self.assertIn('     path: ["/first"]\n     source: /api/openapi.yaml\n'
+                          '     docs: https://example.test/rule', first)
+            self.assertIn("  1. rule:error", first)
+            self.assertNotIn("rule:other", first)
+            self.assertIn("  2. rule:other", second)
+            self.assertNotIn("rule:error", second)
+            self.assertNotIn("Warnings (1)", first)
+            self.assertNotIn("Info (1)", page_two)
+            self.assertNotIn("Second value", page_two)
+
+            stdout = subprocess.run(
+                [sys.executable, str(script), str(source)],
+                cwd=root, check=True, capture_output=True, text=True,
+            ).stdout
+            self.assertIn("[1](adr-output-details/api-01-error-01.md)", stdout)
+            self.assertTrue((root / "adr-output-details" / "api-01-error-01.md").is_file())
+
+    def test_detail_page_contains_all_matching_errors_only(self):
+        page = render_details(parse_report(FIXTURE), "api/one", "rule:error", Path.cwd())
+        self.assertIn("  1. rule:error\n     message: First | value", page)
+        self.assertIn("  2. rule:error\n     message: Second value", page)
+        self.assertEqual(page.count("rule:error"), 2)
+        self.assertNotIn("rule:warning", page)
+        self.assertNotIn("Informational", page)
 
     def test_zero_diagnostics(self):
         result = parse_report(

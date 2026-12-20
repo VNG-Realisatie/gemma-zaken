@@ -32,6 +32,7 @@ class Diagnostic:
     level: str
     rule: str
     message: str
+    raw: str
 
 
 @dataclass
@@ -60,6 +61,7 @@ def parse_report(text: str) -> list[Result]:
         counts = Counter()
         diagnostics = []
         level = rule = message = None
+        entry_lines: list[str] = []
 
         def finish_entry() -> None:
             if rule is None:
@@ -67,7 +69,7 @@ def parse_report(text: str) -> list[Result]:
             if level is None or message is None or not message:
                 raise ValueError(f"{name}: melding voor regel {rule!r} ontbreekt.")
             counts[level] += 1
-            diagnostics.append(Diagnostic(level, rule, message))
+            diagnostics.append(Diagnostic(level, rule, message, "\n".join(entry_lines)))
 
         for line in body.splitlines():
             heading = HEADING.fullmatch(line)
@@ -75,15 +77,20 @@ def parse_report(text: str) -> list[Result]:
             if heading:
                 finish_entry()
                 level, rule, message = heading.group(1), None, None
+                entry_lines = []
             elif entry:
                 finish_entry()
                 if level is None:
                     raise ValueError(f"{name}: melding buiten een foutniveau.")
                 rule, message = entry.group(1), None
-            elif line.startswith("     message: "):
-                if rule is None or message is not None:
-                    raise ValueError(f"{name}: onverwachte of dubbele meldingstekst.")
-                message = line[len("     message: ") :].strip()
+                entry_lines = [line]
+            else:
+                if rule is not None:
+                    entry_lines.append(line)
+                if line.startswith("     message: "):
+                    if rule is None or message is not None:
+                        raise ValueError(f"{name}: onverwachte of dubbele meldingstekst.")
+                    message = line[len("     message: ") :].strip()
         finish_entry()
 
         actual = tuple(counts[level] for level in ("Errors", "Warnings", "Info", "Hints"))
@@ -116,9 +123,43 @@ def api_link(name: str, output_dir: Path) -> str:
     return f"[{label}]({quote(Path(target).as_posix(), safe='/')})"
 
 
-def render_report(results: list[Result], source: Path, output_dir: Optional[Path] = None) -> str:
+def detail_index(results: list[Result]) -> dict[str, dict[str, str]]:
+    grouped: dict[str, set[str]] = {}
+    for result in results:
+        rules = grouped.setdefault(result.name, set())
+        rules.update(d.rule for d in result.diagnostics if d.level == "Errors")
+    return {
+        name: {
+            rule: f"api-{index:02}-error-{number:02}.md"
+            for number, rule in enumerate(sorted(rules), 1)
+        }
+        for index, (name, rules) in enumerate(grouped.items(), 1)
+    }
+
+
+def code_block(text: str) -> str:
+    longest = max((len(match) for match in re.findall(r"`+", text)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return f"{fence}\n{text.rstrip(chr(10))}\n{fence}\n"
+
+
+def render_details(results: list[Result], name: str, rule: str, output_dir: Path) -> str:
+    lines = ["# ADR-validatiedetails", "", f"API: {api_link(name, output_dir)}", ""]
+    for result in results:
+        if result.name == name:
+            for diagnostic in result.diagnostics:
+                if diagnostic.level == "Errors" and diagnostic.rule == rule:
+                    lines.extend([code_block(diagnostic.raw), ""])
+    return "\n".join(lines)
+
+
+def render_report(
+    results: list[Result], source: Path, output_dir: Optional[Path] = None,
+    details_name: str = "adr-output-details",
+) -> str:
     if output_dir is None:
         output_dir = Path.cwd()
+    details = detail_index(results)
     groups: dict[str, dict[str, Counter[str]]] = defaultdict(lambda: defaultdict(Counter))
     errors_per_api: dict[str, Counter[str]] = defaultdict(Counter)
     totals = Counter()
@@ -210,9 +251,15 @@ def render_report(results: list[Result], source: Path, output_dir: Optional[Path
             ):
                 for index, api_name in enumerate(dict.fromkeys(result.name for result in results)):
                     rule_cell = table_text(rule) if index == 0 else ""
+                    count = errors_per_api[rule][api_name]
+                    count_cell = str(count)
+                    if count:
+                        filename = details[api_name][rule]
+                        target = quote(f"{details_name}/{filename}", safe="/")
+                        count_cell = f"[{count}]({target})"
                     lines.append(
                         f"| {rule_cell} | {api_link(api_name, output_dir)} | "
-                        f"{errors_per_api[rule][api_name]} |"
+                        f"{count_cell} |"
                     )
             lines.append("")
     lines.append("De volledige meldingsteksten en paden staan in het bronbestand.")
@@ -240,7 +287,24 @@ def main() -> int:
             raise ValueError("Invoer- en uitvoerbestand mogen niet hetzelfde zijn.")
         results = parse_report(args.input.read_text(encoding="utf-8"))
         output_dir = args.output.resolve().parent if args.output else Path.cwd()
-        report = render_report(results, args.input, output_dir)
+        details_name = f"{args.output.stem}-details" if args.output else "adr-output-details"
+        details = detail_index(results)
+        details_dir = output_dir / details_name
+        protected = {args.input.resolve()}
+        if args.output:
+            protected.add(args.output.resolve())
+        detail_paths = [
+            details_dir / filename for rules in details.values() for filename in rules.values()
+        ]
+        if any(path.resolve() in protected for path in detail_paths):
+            raise ValueError("Een detailbestand mag niet hetzelfde zijn als het invoer- of uitvoerbestand.")
+        report = render_report(results, args.input, output_dir, details_name)
+        details_dir.mkdir(parents=True, exist_ok=True)
+        for name, rules in details.items():
+            for rule, filename in rules.items():
+                (details_dir / filename).write_text(
+                    render_details(results, name, rule, details_dir), encoding="utf-8"
+                )
         if args.output:
             args.output.write_text(report, encoding="utf-8")
         else:

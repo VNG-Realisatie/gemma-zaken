@@ -42,34 +42,34 @@ Er zijn **7 unieke errorregels** en **2 unieke warningregels**, met samen **214 
 
 | Regel | API-sectie | Aantal |
 |---|---|---:|
-| nlgov:problem-invalid-input | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 1 |
-|  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | 4 |
-|  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 20 |
-|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 11 |
-|  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 1 |
-|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 26 |
+| nlgov:problem-invalid-input | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | [1](adr-output-summary-details/api-01-error-02.md) |
+|  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | [4](adr-output-summary-details/api-02-error-02.md) |
+|  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | [20](adr-output-summary-details/api-03-error-02.md) |
+|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | [11](adr-output-summary-details/api-04-error-04.md) |
+|  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | [1](adr-output-summary-details/api-05-error-02.md) |
+|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | [26](adr-output-summary-details/api-06-error-02.md) |
 | nlgov:query-keys-camel-case | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 0 |
 |  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | 0 |
-|  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 4 |
-|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 10 |
+|  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | [4](adr-output-summary-details/api-03-error-03.md) |
+|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | [10](adr-output-summary-details/api-04-error-05.md) |
 |  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 0 |
-|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 49 |
-| nlgov:info-contact-fields-exist | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 1 |
-|  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | 1 |
-|  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 1 |
-|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 1 |
-|  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 1 |
+|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | [49](adr-output-summary-details/api-06-error-03.md) |
+| nlgov:info-contact-fields-exist | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | [1](adr-output-summary-details/api-01-error-01.md) |
+|  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | [1](adr-output-summary-details/api-02-error-01.md) |
+|  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | [1](adr-output-summary-details/api-03-error-01.md) |
+|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | [1](adr-output-summary-details/api-04-error-02.md) |
+|  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | [1](adr-output-summary-details/api-05-error-01.md) |
 |  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 0 |
 | nlgov:missing-header | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 0 |
 |  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | 0 |
 |  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 0 |
-|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 4 |
+|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | [4](adr-output-summary-details/api-04-error-03.md) |
 |  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 0 |
 |  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 0 |
 | nlgov:include-major-version-in-uri | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 0 |
 |  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | 0 |
 |  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 0 |
-|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 1 |
+|  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | [1](adr-output-summary-details/api-04-error-01.md) |
 |  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 0 |
 |  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 0 |
 | nlgov:paths-kebab-case | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 0 |
@@ -77,13 +77,13 @@ Er zijn **7 unieke errorregels** en **2 unieke warningregels**, met samen **214 
 |  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 0 |
 |  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 0 |
 |  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 0 |
-|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 1 |
+|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | [1](adr-output-summary-details/api-06-error-01.md) |
 | oas3-valid-media-example | [Autorisaties API 1.1.0](../../../docs/standaard/autorisaties/ac/1.1.x/1.1.0/openapi.yaml) | 0 |
 |  | [Besluiten API 1.1.0](../../../docs/standaard/besluiten/brc/1.1.0/openapi.yaml) | 0 |
 |  | [Catalogi API 1.4.0](../../../docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml) | 0 |
 |  | [Documenten API 1.8.0](../../../docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml) | 0 |
 |  | [Notificaties API 1.1.0](../../../docs/standaard/notificaties/nrc/1.1.0/openapi.yaml) | 0 |
-|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | 1 |
+|  | [Zaken API 1.8.0](../../../docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml) | [1](adr-output-summary-details/api-06-error-04.md) |
 
 ## Unieke warnings
 
