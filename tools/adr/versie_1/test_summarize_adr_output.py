@@ -1,3 +1,5 @@
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,6 +35,49 @@ Info (1)
 
 
 class SummaryTests(unittest.TestCase):
+    def test_validation_from_another_directory_uses_repository_root(self):
+        source_dir = Path(__file__).parent
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            script_dir = root / "tools" / "adr" / "versie_1"
+            script_dir.mkdir(parents=True)
+            for name in ("run-adr-validation.sh", "validate-don-adr.sh", "summarize_adr_output.py"):
+                shutil.copy(source_dir / name, script_dir / name)
+
+            for name in (
+                "autorisaties/ac/1.1.x/1.1.0",
+                "besluiten/brc/1.1.0",
+                "catalogi/ztc/1.4.x/1.4.0",
+                "documenten/drc/1.8.x/1.8.0",
+                "notificaties/nrc/1.1.0",
+                "zaken/zrc/1.8.x/1.8.0",
+            ):
+                api_dir = root / "docs" / "standaard" / name
+                api_dir.mkdir(parents=True)
+                (api_dir / "openapi.yaml").touch()
+
+            bin_dir = Path(directory) / "bin"
+            bin_dir.mkdir()
+            npx = bin_dir / "npx"
+            npx.write_text(
+                "#!/bin/sh\nprintf '%s\\n' 'Diagnostics: 0 (errors 0, warnings 0, info 0, hints 0)'\n",
+                encoding="utf-8",
+            )
+            npx.chmod(0o755)
+            environment = os.environ.copy()
+            environment["PATH"] = f"{bin_dir}{os.pathsep}{environment['PATH']}"
+            completed = subprocess.run(
+                ["bash", str(script_dir / "run-adr-validation.sh")],
+                cwd=directory,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual((script_dir / "adr-output.txt").read_text().count("Diagnostics:"), 6)
+            self.assertIn("docs/standaard/autorisaties", (script_dir / "adr-output-summary.md").read_text())
+
     def test_counts_variants_and_escapes_markdown(self):
         report = render_report(parse_report(FIXTURE), Path("input.txt"))
         self.assertIn("| Errors | 3 |", report)

@@ -1,6 +1,6 @@
 # Samenvatting ADR-validatieresultaten
 
-Bron: /workspaces/gemma-zaken/tools/adr/adr-output.txt. Meldingen zijn gegroepeerd op foutniveau en regel;
+Bron: /workspaces/gemma-zaken/tools/adr/versie_1/adr-output.txt. Meldingen zijn gegroepeerd op foutniveau en regel;
 concrete namen kunnen verschillende meldingsteksten binnen dezelfde regel opleveren.
 
 ## Totaal

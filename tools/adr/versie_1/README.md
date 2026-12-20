@@ -3,7 +3,7 @@
 Voer vanuit de repository-root beide stappen achter elkaar uit met:
 
 ```bash
-bash tools/adr/run-adr-validation.sh
+bash tools/adr/versie_1/run-adr-validation.sh
 ```
 
 Je kunt hetzelfde script vanuit een andere map aanroepen met het absolute pad.
@@ -16,8 +16,8 @@ gecombineerde script geeft dan eveneens een foutcode terug.
 Voor alleen het samenvatten kun je het Python-script rechtstreeks aanroepen:
 
 ```bash
-python3 tools/adr/summarize_adr_output.py tools/adr/adr-output.txt \
-  -o tools/adr/adr-output-summary.md
+python3 tools/adr/versie_1/summarize_adr_output.py tools/adr/versie_1/adr-output.txt \
+  -o tools/adr/versie_1/adr-output-summary.md
 ```
 
 Dit vereist Python 3.9 of nieuwer en geen aanvullende packages. Het script

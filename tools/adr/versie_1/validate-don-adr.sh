@@ -3,7 +3,7 @@
 set -uo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-repo_root="$(cd -- "$script_dir/../.." && pwd)"
+repo_root="$(cd -- "$script_dir/../../.." && pwd)"
 directories=(
     "docs/standaard/autorisaties/ac/1.1.x/1.1.0"
     "docs/standaard/besluiten/brc/1.1.0"
